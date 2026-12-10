@@ -1,0 +1,32 @@
+"""Free text-to-speech for each call line (Kokoro-82M, Apache-2.0, runs locally)."""
+import json, sys, os
+import numpy as np, soundfile as sf
+from kokoro_onnx import Kokoro
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+VOICES = {"ai": ("af_heart", 1.05), "caller": ("am_michael", 1.1)}
+GAP = 0.35  # seconds of silence between turns
+SR = 24000
+
+
+def main(script_path, out_dir):
+    s = json.load(open(script_path))
+    k = Kokoro(os.path.join(HERE, "kokoro-v1.0.onnx"), os.path.join(HERE, "voices-v1.0.bin"))
+    os.makedirs(out_dir, exist_ok=True)
+    chunks, timeline, t = [], [], 0.0
+    for i, line in enumerate(s["lines"]):
+        voice, speed = VOICES[line["who"]]
+        audio, sr = k.create(line.get("say", line["text"]), voice=voice, speed=speed, lang="en-us")
+        assert sr == SR
+        dur = len(audio) / sr
+        timeline.append({"i": i, "who": line["who"], "text": line["text"], "start": round(t, 3), "end": round(t + dur, 3)})
+        chunks.append(audio.astype(np.float32))
+        chunks.append(np.zeros(int(GAP * sr), dtype=np.float32))
+        t += dur + GAP
+    sf.write(os.path.join(out_dir, "call.wav"), np.concatenate(chunks), SR)
+    json.dump({"duration": round(t, 3), "lines": timeline}, open(os.path.join(out_dir, "timeline.json"), "w"), indent=1)
+    print(f"call audio {t:.2f}s, {len(timeline)} lines")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2])

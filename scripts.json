@@ -1,0 +1,392 @@
+[
+ {
+  "id": "001_burst_pipe",
+  "trade": "Plumbing",
+  "clock": "11:47 PM",
+  "hook": [
+   "Burst pipe.",
+   "Nobody's answering."
+  ],
+  "hook_sub": "Except this.",
+  "caller_name": "Caller",
+  "business": "Rivera Plumbing",
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Thanks for calling Rivera Plumbing. This is the after-hours line. How can I help?"
+   },
+   {
+    "who": "caller",
+    "text": "A pipe just burst under my kitchen sink. There's water everywhere."
+   },
+   {
+    "who": "ai",
+    "text": "I'm sorry. Shut the valve under the sink if you can reach it. Can I get your name and address?"
+   },
+   {
+    "who": "caller",
+    "text": "Mark Ellis. 42 Pine Street.",
+    "say": "Mark Ellis. Forty-two Pine Street."
+   },
+   {
+    "who": "ai",
+    "text": "Got it. I can have a plumber there at 7 tomorrow morning. Does that work?",
+    "say": "Got it. I can have a plumber there at seven tomorrow morning. Does that work?"
+   },
+   {
+    "who": "caller",
+    "text": "Yes. Please."
+   },
+   {
+    "who": "ai",
+    "text": "You're booked for 7 AM. The owner has your details now.",
+    "say": "You're booked for seven A M. The owner has your details now."
+   }
+  ],
+  "result": [
+   "Job booked.",
+   "7:00 AM. On the calendar."
+  ],
+  "result_sub": "The owner was asleep.",
+  "lead": {
+   "name": "Mark Ellis",
+   "address": "42 Pine St",
+   "issue": "Burst pipe, kitchen sink \u00b7 urgent",
+   "booked": "Tomorrow, 7:00 AM"
+  },
+  "owner_title": "What the owner wakes up to"
+ },
+ {
+  "id": "002_no_heat",
+  "trade": "HVAC",
+  "clock": "2:13 AM",
+  "hook": [
+   "Furnace quit.",
+   "It's 31 degrees out."
+  ],
+  "hook_sub": "Someone still picks up.",
+  "business": "Northside Heating & Air",
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Northside Heating and Air, after-hours line. What's going on?"
+   },
+   {
+    "who": "caller",
+    "text": "Our furnace stopped. The house is getting cold and we have a baby."
+   },
+   {
+    "who": "ai",
+    "text": "Understood. That goes to the top of the list. Can I get your name and address?"
+   },
+   {
+    "who": "caller",
+    "text": "Jenna Park. 1180 Alder Court.",
+    "say": "Jenna Park. Eleven eighty Alder Court."
+   },
+   {
+    "who": "ai",
+    "text": "Thank you, Jenna. The first opening is 7:30 this morning. Should I lock that in?",
+    "say": "Thank you, Jenna. The first opening is seven thirty this morning. Should I lock that in?"
+   },
+   {
+    "who": "caller",
+    "text": "Yes, please."
+   },
+   {
+    "who": "ai",
+    "text": "Done. You're booked for 7:30, marked urgent.",
+    "say": "Done. You're booked for seven thirty, marked urgent."
+   }
+  ],
+  "result": [
+   "First job of the day.",
+   "7:30 AM. Marked urgent."
+  ],
+  "result_sub": "Booked at 2:13 AM.",
+  "lead": {
+   "name": "Jenna Park",
+   "address": "1180 Alder Ct",
+   "issue": "No heat \u00b7 infant in home \u00b7 urgent",
+   "booked": "Today, 7:30 AM"
+  },
+  "owner_title": "What the owner sees"
+ },
+ {
+  "id": "003_on_the_roof",
+  "trade": "Roofing",
+  "clock": "1:15 PM",
+  "hook": [
+   "You're on a roof.",
+   "Your phone is ringing."
+  ],
+  "hook_sub": "Let it ring.",
+  "business": "Summit Roofing",
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Summit Roofing, how can I help?"
+   },
+   {
+    "who": "caller",
+    "text": "I've got a leak over the garage after last night's storm. Can someone come look?"
+   },
+   {
+    "who": "ai",
+    "text": "Yes. We do free inspections. What's your name and the address?"
+   },
+   {
+    "who": "caller",
+    "text": "Tom Brandt. 509 Ridge Road.",
+    "say": "Tom Brandt. Five oh nine Ridge Road."
+   },
+   {
+    "who": "ai",
+    "text": "Thanks, Tom. I have Thursday at ten or Friday at two. Which works?"
+   },
+   {
+    "who": "caller",
+    "text": "Thursday at ten."
+   },
+   {
+    "who": "ai",
+    "text": "You're set for Thursday at 10 AM. The crew lead has your details.",
+    "say": "You're set for Thursday at ten A M. The crew lead has your details."
+   }
+  ],
+  "result": [
+   "Inspection booked.",
+   "Thursday, 10:00 AM."
+  ],
+  "result_sub": "Nobody climbed down.",
+  "lead": {
+   "name": "Tom Brandt",
+   "address": "509 Ridge Rd",
+   "issue": "Leak over garage \u00b7 storm damage",
+   "booked": "Thursday, 10:00 AM"
+  },
+  "owner_title": "What the owner sees"
+ },
+ {
+  "id": "004_locked_out",
+  "trade": "Locksmith",
+  "clock": "10:38 PM",
+  "hook": [
+   "Locked out.",
+   "Keys on the counter."
+  ],
+  "hook_sub": "Answered on the first ring.",
+  "business": "Keystone Lock & Key",
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Keystone Lock and Key. Are you locked out right now?"
+   },
+   {
+    "who": "caller",
+    "text": "Yeah. House key's inside and my phone's almost dead."
+   },
+   {
+    "who": "ai",
+    "text": "Okay, let's be quick. What's your name and the address?"
+   },
+   {
+    "who": "caller",
+    "text": "Luis Ortega. 77 Maple Avenue.",
+    "say": "Luis Ortega. Seventy seven Maple Avenue."
+   },
+   {
+    "who": "ai",
+    "text": "Got it, Luis. I've sent this to the owner as urgent. Is this number the best one for a callback?"
+   },
+   {
+    "who": "caller",
+    "text": "Yes, this number."
+   },
+   {
+    "who": "ai",
+    "text": "Perfect. The owner has your address and your number now."
+   }
+  ],
+  "result": [
+   "Sent to the owner.",
+   "Marked urgent."
+  ],
+  "result_sub": "In under a minute.",
+  "lead": {
+   "name": "Luis Ortega",
+   "address": "77 Maple Ave",
+   "issue": "House lockout \u00b7 urgent",
+   "booked": "Urgent callback requested"
+  },
+  "owner_title": "What the owner sees"
+ },
+ {
+  "id": "005_garage_door",
+  "trade": "Garage Doors",
+  "clock": "7:05 AM",
+  "hook": [
+   "Sunday morning.",
+   "Car's stuck inside."
+  ],
+  "hook_sub": "Your office is closed. Your phone isn't.",
+  "business": "Precision Garage Doors",
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Precision Garage Doors. How can I help this morning?"
+   },
+   {
+    "who": "caller",
+    "text": "My garage door won't open and my car is inside. I think a spring snapped."
+   },
+   {
+    "who": "ai",
+    "text": "That sounds like a broken spring. Please don't try to lift it by hand. Can I get your name and address?"
+   },
+   {
+    "who": "caller",
+    "text": "Rachel Kim. 2204 Cedar Lane.",
+    "say": "Rachel Kim. Twenty two oh four Cedar Lane."
+   },
+   {
+    "who": "ai",
+    "text": "Thanks, Rachel. I can get a technician there Monday at 8 AM. Does that work?",
+    "say": "Thanks, Rachel. I can get a technician there Monday at eight A M. Does that work?"
+   },
+   {
+    "who": "caller",
+    "text": "That works."
+   },
+   {
+    "who": "ai",
+    "text": "You're booked for Monday at 8. You'll be first on the route.",
+    "say": "You're booked for Monday at eight. You'll be first on the route."
+   }
+  ],
+  "result": [
+   "Spring repair booked.",
+   "Monday, 8:00 AM."
+  ],
+  "result_sub": "Booked on a Sunday.",
+  "lead": {
+   "name": "Rachel Kim",
+   "address": "2204 Cedar Ln",
+   "issue": "Broken spring \u00b7 car trapped",
+   "booked": "Monday, 8:00 AM"
+  },
+  "owner_title": "What the owner sees"
+ },
+ {
+  "id": "006_water_heater",
+  "trade": "Plumbing",
+  "clock": "5:40 AM",
+  "hook": [
+   "No hot water.",
+   "Before the sun's up."
+  ],
+  "hook_sub": "The call still gets answered.",
+  "business": "Clearwater Plumbing",
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Clearwater Plumbing, after-hours line. What's happening?"
+   },
+   {
+    "who": "caller",
+    "text": "No hot water this morning. The water heater's making a weird noise."
+   },
+   {
+    "who": "ai",
+    "text": "Thanks for calling. Is there any water on the floor around it?"
+   },
+   {
+    "who": "caller",
+    "text": "No, it's dry."
+   },
+   {
+    "who": "ai",
+    "text": "Good. Can I get your name and address? The first opening today is 9 AM.",
+    "say": "Good. Can I get your name and address? The first opening today is nine A M."
+   },
+   {
+    "who": "caller",
+    "text": "Dave Morris. 318 Birch Street. Nine works.",
+    "say": "Dave Morris. Three eighteen Birch Street. Nine works."
+   },
+   {
+    "who": "ai",
+    "text": "You're booked for 9 AM, Dave. The tech will have these details.",
+    "say": "You're booked for nine A M, Dave. The tech will have these details."
+   }
+  ],
+  "result": [
+   "Job booked.",
+   "Today, 9:00 AM."
+  ],
+  "result_sub": "Before anyone was at the shop.",
+  "lead": {
+   "name": "Dave Morris",
+   "address": "318 Birch St",
+   "issue": "No hot water \u00b7 heater noise \u00b7 no leak",
+   "booked": "Today, 9:00 AM"
+  },
+  "owner_title": "What the owner sees"
+ },
+ {
+  "id": "007_breaker",
+  "trade": "Electrical",
+  "clock": "8:52 PM",
+  "hook": [
+   "Breaker keeps tripping.",
+   "Every electrician is home."
+  ],
+  "hook_sub": "One still answers.",
+  "business": "Brightline Electric",
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Brightline Electric. How can I help tonight?"
+   },
+   {
+    "who": "caller",
+    "text": "The kitchen breaker keeps tripping every time we run the microwave."
+   },
+   {
+    "who": "ai",
+    "text": "Thanks. Any burning smell or warm outlets?"
+   },
+   {
+    "who": "caller",
+    "text": "No, nothing like that."
+   },
+   {
+    "who": "ai",
+    "text": "Okay. Can I get your name and address? I have tomorrow at 1 PM open.",
+    "say": "Okay. Can I get your name and address? I have tomorrow at one P M open."
+   },
+   {
+    "who": "caller",
+    "text": "Amy Chen. 64 Lake Drive. One is good.",
+    "say": "Amy Chen. Sixty four Lake Drive. One is good."
+   },
+   {
+    "who": "ai",
+    "text": "You're booked for tomorrow at 1, Amy.",
+    "say": "You're booked for tomorrow at one, Amy."
+   }
+  ],
+  "result": [
+   "Job booked.",
+   "Tomorrow, 1:00 PM."
+  ],
+  "result_sub": "The owner was at dinner.",
+  "lead": {
+   "name": "Amy Chen",
+   "address": "64 Lake Dr",
+   "issue": "Kitchen breaker tripping \u00b7 no burning smell",
+   "booked": "Tomorrow, 1:00 PM"
+  },
+  "owner_title": "What the owner sees"
+ }
+]
