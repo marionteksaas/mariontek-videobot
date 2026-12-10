@@ -1,0 +1,50 @@
+name: Make Mariontek video
+on:
+  schedule:
+    - cron: '10 14 * * *'   # ~6:10 AM Pacific — posted by Mariontek at the next posting slot
+    - cron: '10 23 * * *'   # ~3:10 PM Pacific
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Cache voice model
+        uses: actions/cache@v4
+        with:
+          path: |
+            kokoro-v1.0.onnx
+            voices-v1.0.bin
+          key: kokoro-v1.0
+      - name: Install
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q kokoro-onnx soundfile
+          npm install --no-audit --no-fund && npx playwright install --with-deps chromium
+          [ -f kokoro-v1.0.onnx ] || curl -sL -o kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+          [ -f voices-v1.0.bin ]  || curl -sL -o voices-v1.0.bin  https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+          mkdir -p fonts && cd fonts
+          npm pack @fontsource-variable/sora@5.3.1 @fontsource-variable/inter@5.3.1 --silent
+          tar xzf fontsource-variable-sora-5.3.1.tgz package/files/sora-latin-wght-normal.woff2 && mv package/files/sora-latin-wght-normal.woff2 sora.woff2 && rm -rf package
+          tar xzf fontsource-variable-inter-5.3.1.tgz package/files/inter-latin-wght-normal.woff2 && mv package/files/inter-latin-wght-normal.woff2 inter.woff2 && rm -rf package
+      - name: Pick next script
+        id: pick
+        run: echo "id=$(python pick.py | tail -1)" >> "$GITHUB_OUTPUT"
+      - name: Render
+        run: |
+          python tts.py next.json out
+          node render.js next.json out
+      - name: Publish as a release (Mariontek posts it from here)
+        run: |
+          ID=${{ steps.pick.outputs.id }}
+          cp out/$ID.mp4 "$ID.mp4"
+          gh release create "$ID" "$ID.mp4" meta.json --title "$ID" --notes "Rendered $(date -u +%FT%TZ)"
