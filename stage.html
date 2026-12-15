@@ -133,6 +133,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:
 
 <script>
 const D = window.DATA || {};
+// Ask for the web fonts up front so document.fonts.ready waits for them: fit() measures headline
+// width once per text, and a measurement taken in the fallback font lets long hooks overflow.
+['800 92px Sora','700 92px Sora','600 40px Sora','400 32px Inter','600 32px Inter'].forEach(f=>document.fonts.load(f));
 const $ = id => document.getElementById(id);
 const clamp = (x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const ease = x => { x=clamp(x); return 1-Math.pow(1-x,3); };
