@@ -63,4 +63,5 @@ jobs:
         run: |
           ID=${{ steps.pick.outputs.id }}
           cp out/$ID.mp4 "$ID.mp4"
-          gh release create "$ID" "$ID.mp4" meta.json --title "$ID" --notes "Rendered $(date -u +%FT%TZ)"
+          cp out/cover.jpg cover.jpg
+          gh release create "$ID" "$ID.mp4" cover.jpg meta.json --title "$ID" --notes "Rendered $(date -u +%FT%TZ)"
