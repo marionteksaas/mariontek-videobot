@@ -1,0 +1,229 @@
+[
+ {
+  "id": "401_law_custody",
+  "format": "legal",
+  "trade": "Law Firm",
+  "clock": "6:05 PM",
+  "when": "After hours",
+  "business": "Vance Family Law",
+  "caller_name": "Mark Jensen",
+  "caller_gender": "male",
+  "lang": "en",
+  "hook": [
+   "A potential client calls.",
+   "Your firm closed at 5."
+  ],
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Vance Family Law. I'm an AI intake assistant, and this call is recorded. I can't give legal advice. How can I help?"
+   },
+   {
+    "who": "caller",
+    "text": "I'm Mark Jensen. It's about a custody modification."
+   },
+   {
+    "who": "ai",
+    "text": "I can book a consult. The other parent's name, for our conflict check?"
+   },
+   {
+    "who": "caller",
+    "text": "Lisa Jensen."
+   },
+   {
+    "who": "ai",
+    "text": "Thanks, Mark. You're booked for 2 PM tomorrow.",
+    "say": "Thanks, Mark. You're booked for two P M tomorrow."
+   }
+  ],
+  "booking": {
+   "cal": "Outlook",
+   "day": "Tomorrow",
+   "time": "2:00 PM",
+   "hour": 14,
+   "title": "Custody consultation",
+   "place": "Mark Jensen"
+  },
+  "lead": {
+   "name": "Mark Jensen",
+   "need": "Custody modification · conflict check: Lisa Jensen",
+   "booked": "Tomorrow, 2:00 PM"
+  },
+  "result": "Consultation booked, 2:00 PM",
+  "tags": [
+   "LawFirm",
+   "LegalIntake"
+  ]
+ },
+ {
+  "id": "501_auto_test_drive",
+  "format": "autos",
+  "trade": "Used Cars",
+  "clock": "8:40 PM",
+  "when": "After hours",
+  "business": "Northgate Auto Sales",
+  "caller_name": "Jason",
+  "caller_gender": "male",
+  "lang": "en",
+  "hook": [
+   "8:40 PM.",
+   "A buyer calls your lot."
+  ],
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Northgate Auto Sales. How can I help?"
+   },
+   {
+    "who": "caller",
+    "text": "Hi, it's Jason. I saw a 2019 Tacoma on your site.",
+    "say": "Hi, it's Jason. I saw a twenty nineteen Tacoma on your site."
+   },
+   {
+    "who": "ai",
+    "text": "Great choice, Jason. Do you have a trade-in?"
+   },
+   {
+    "who": "caller",
+    "text": "Yes, a 2014 Civic.",
+    "say": "Yes, a twenty fourteen Civic."
+   },
+   {
+    "who": "ai",
+    "text": "Noted. Your test drive is booked for 11 tomorrow.",
+    "say": "Noted. Your test drive is booked for eleven tomorrow."
+   }
+  ],
+  "booking": {
+   "cal": "Google",
+   "day": "Tomorrow",
+   "time": "11:00 AM",
+   "hour": 11,
+   "title": "Test drive · 2019 Tacoma",
+   "place": "Trade-in: 2014 Civic"
+  },
+  "lead": {
+   "name": "Jason",
+   "need": "Test drive, 2019 Tacoma · trade-in 2014 Civic",
+   "booked": "Tomorrow, 11:00 AM"
+  },
+  "result": "Test drive booked, 11:00 AM",
+  "tags": [
+   "UsedCars",
+   "CarDealer"
+  ]
+ },
+ {
+  "id": "402_law_injury",
+  "format": "legal",
+  "trade": "Law Firm",
+  "clock": "7:30 PM",
+  "when": "After hours",
+  "business": "Harper Injury Law",
+  "caller_name": "Laura Diaz",
+  "caller_gender": "female",
+  "lang": "en",
+  "hook": [
+   "After-hours intake.",
+   "No one at the front desk."
+  ],
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Harper Injury Law. I'm an AI intake assistant, and this call is recorded. I can't give legal advice. How can I help?"
+   },
+   {
+    "who": "caller",
+    "text": "This is Laura Diaz. I was rear-ended yesterday."
+   },
+   {
+    "who": "ai",
+    "text": "I'm sorry, Laura. The other driver's name, for our conflict check?"
+   },
+   {
+    "who": "caller",
+    "text": "Brian Cole."
+   },
+   {
+    "who": "ai",
+    "text": "Thank you. You're booked for 10 tomorrow.",
+    "say": "Thank you. You're booked for ten tomorrow."
+   }
+  ],
+  "booking": {
+   "cal": "Outlook",
+   "day": "Tomorrow",
+   "time": "10:00 AM",
+   "hour": 10,
+   "title": "Injury consultation",
+   "place": "Laura Diaz"
+  },
+  "lead": {
+   "name": "Laura Diaz",
+   "need": "Rear-end collision · conflict check: Brian Cole",
+   "booked": "Tomorrow, 10:00 AM"
+  },
+  "result": "Consultation booked, 10:00 AM",
+  "tags": [
+   "LawFirm",
+   "PersonalInjury"
+  ]
+ },
+ {
+  "id": "502_auto_sunday",
+  "format": "autos",
+  "trade": "Used Cars",
+  "clock": "4:30 PM",
+  "when": "Sunday",
+  "business": "Westside Motors",
+  "caller_name": "Megan",
+  "caller_gender": "female",
+  "lang": "en",
+  "hook": [
+   "Sunday afternoon.",
+   "Lot's closed."
+  ],
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Westside Motors. How can I help?"
+   },
+   {
+    "who": "caller",
+    "text": "Hi, it's Megan. I'm looking for an SUV under 20,000.",
+    "say": "Hi, it's Megan. I'm looking for an S U V under twenty thousand."
+   },
+   {
+    "who": "ai",
+    "text": "We can help, Megan. Will you have a trade-in?"
+   },
+   {
+    "who": "caller",
+    "text": "No trade-in."
+   },
+   {
+    "who": "ai",
+    "text": "Got it. You're booked to come in Monday at 10.",
+    "say": "Got it. You're booked to come in Monday at ten."
+   }
+  ],
+  "booking": {
+   "cal": "Google",
+   "day": "Monday",
+   "time": "10:00 AM",
+   "hour": 10,
+   "title": "Visit · SUV under $20k",
+   "place": "No trade-in"
+  },
+  "lead": {
+   "name": "Megan",
+   "need": "SUV under $20,000 · no trade-in",
+   "booked": "Monday, 10:00 AM"
+  },
+  "result": "Visit booked, Monday 10:00 AM",
+  "tags": [
+   "UsedCars",
+   "CarDealer"
+  ]
+ }
+]
