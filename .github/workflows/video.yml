@@ -1,12 +1,13 @@
 name: Make Mariontek video
 on:
   schedule:
-    # Checks every 3 hours; renders only if no video was made in the last 11 hours.
-    # A run GitHub drops is made up at the next check, and posting stays at two a day.
+    # Checks every 3 hours; renders only if no video was published in the last 20 hours, so it makes
+    # one video a day -- the rate the posting service posts them. A run GitHub drops is made up at the next check.
     - cron: '10 */3 * * *'
   workflow_dispatch: {}
 permissions:
   contents: write
+  issues: write
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -18,19 +19,37 @@ jobs:
         id: due
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "go=yes" >> "$GITHUB_OUTPUT"; exit 0; fi
-          LAST=$(gh release list -R "${{ github.repository }}" --limit 1 --json createdAt -q '.[0].createdAt')
+          # publishedAt, not createdAt: a release's createdAt is its commit's date, so every release made
+          # from the same commit looks days old and the old check rendered on every run.
+          LAST=$(gh release list -R "${{ github.repository }}" --limit 100 --json publishedAt -q 'map(.publishedAt) | max')
           AGE=$(( $(date -u +%s) - $(date -u -d "${LAST:-1970-01-01T00:00:00Z}" +%s) ))
-          if [ "$AGE" -ge 39600 ]; then echo "go=yes" >> "$GITHUB_OUTPUT"; else echo "go=no" >> "$GITHUB_OUTPUT"; echo "Last video ${AGE}s ago — not due yet."; fi
+          if [ "$AGE" -ge 72000 ]; then echo "go=yes" >> "$GITHUB_OUTPUT"; else echo "go=no" >> "$GITHUB_OUTPUT"; echo "Last video ${AGE}s ago — not due yet."; fi
       - uses: actions/checkout@v4
         if: steps.due.outputs.go == 'yes'
-      - uses: actions/setup-node@v4
-        if: steps.due.outputs.go == 'yes'
-        with: { node-version: 22 }
       - uses: actions/setup-python@v5
         if: steps.due.outputs.go == 'yes'
         with: { python-version: '3.12' }
-      - name: Cache voice model
+      - name: Pick next script
         if: steps.due.outputs.go == 'yes'
+        id: pick
+        run: python pick.py
+      - name: Warn when the bank is low (7 or fewer left)
+        if: steps.due.outputs.go == 'yes' && steps.pick.outputs.left != '' && fromJSON(steps.pick.outputs.left) <= 7
+        run: |
+          OPEN=$(gh issue list --state open --search "Video script bank low in:title" --json number -q '.[0].number')
+          MSG="${{ steps.pick.outputs.left }} scripts left in scripts.json before the daily video stops. The Monday refill (Actions > Refill script bank) adds 7 a week; if this notice is still open after a Monday, the refill failed or the library is used up."
+          if [ -n "$OPEN" ]; then gh issue comment "$OPEN" --body "$MSG"; else gh issue create --title "Video script bank low: ${{ steps.pick.outputs.left }} left" --body "$MSG"; fi
+      - name: Clear the low-bank notice once refilled
+        if: steps.due.outputs.go == 'yes' && steps.pick.outputs.left != '' && fromJSON(steps.pick.outputs.left) > 7
+        run: |
+          for N in $(gh issue list --state open --search "Video script bank low in:title" --json number -q '.[].number'); do
+            gh issue close "$N" --comment "Refilled: ${{ steps.pick.outputs.left }} scripts waiting."
+          done
+      - uses: actions/setup-node@v4
+        if: steps.pick.outputs.id != ''
+        with: { node-version: 22 }
+      - name: Cache voice model
+        if: steps.pick.outputs.id != ''
         uses: actions/cache@v4
         with:
           path: |
@@ -38,7 +57,7 @@ jobs:
             voices-v1.0.bin
           key: kokoro-v1.0
       - name: Install
-        if: steps.due.outputs.go == 'yes'
+        if: steps.pick.outputs.id != ''
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
           pip install -q kokoro-onnx soundfile
@@ -49,17 +68,13 @@ jobs:
           npm pack @fontsource-variable/sora@5.3.1 @fontsource-variable/inter@5.3.1 --silent
           tar xzf fontsource-variable-sora-5.3.1.tgz package/files/sora-latin-wght-normal.woff2 && mv package/files/sora-latin-wght-normal.woff2 sora.woff2 && rm -rf package
           tar xzf fontsource-variable-inter-5.3.1.tgz package/files/inter-latin-wght-normal.woff2 && mv package/files/inter-latin-wght-normal.woff2 inter.woff2 && rm -rf package
-      - name: Pick next script
-        if: steps.due.outputs.go == 'yes'
-        id: pick
-        run: echo "id=$(python pick.py | tail -1)" >> "$GITHUB_OUTPUT"
       - name: Render
-        if: steps.due.outputs.go == 'yes'
+        if: steps.pick.outputs.id != ''
         run: |
           python tts.py next.json out
           node render.js next.json out
       - name: Publish as a release (Mariontek posts it from here)
-        if: steps.due.outputs.go == 'yes'
+        if: steps.pick.outputs.id != ''
         run: |
           ID=${{ steps.pick.outputs.id }}
           cp out/$ID.mp4 "$ID.mp4"

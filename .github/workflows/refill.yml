@@ -1,0 +1,53 @@
+name: Refill script bank
+on:
+  schedule:
+    # Mondays 15:20 UTC (7:20 AM Pacific): top the bank up to 21 scripts waiting (adds at most 7 -- one week of daily videos).
+    - cron: '20 15 * * 1'
+  workflow_dispatch:
+    inputs:
+      count:
+        description: 'Scripts to add (leave blank to top up to 21 waiting)'
+        required: false
+        default: ''
+permissions:
+  contents: write
+  issues: write
+jobs:
+  refill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Cache voice model
+        uses: actions/cache@v4
+        with:
+          path: |
+            kokoro-v1.0.onnx
+            voices-v1.0.bin
+          key: kokoro-v1.0
+      - name: Install
+        run: |
+          pip install -q kokoro-onnx soundfile
+          [ -f kokoro-v1.0.onnx ] || curl -sL -o kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+          [ -f voices-v1.0.bin ]  || curl -sL -o voices-v1.0.bin  https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+      - name: Write new scripts (each one checked and timed with the real voices)
+        run: |
+          COUNT="${{ github.event.inputs.count }}"
+          python refill.py ${COUNT:+--count "$COUNT"}
+      - name: Commit
+        run: |
+          if git diff --quiet -- scripts.json; then echo "Bank already full -- nothing to add."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts.json
+          git commit -m "Refill script bank $(date -u +%F)"
+          git push
+      - name: Open a notice if the refill failed
+        if: failure()
+        run: |
+          gh issue create --title "Script refill failed $(date -u +%F)" \
+            --body "The Monday refill could not add scripts. Run log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
