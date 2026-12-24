@@ -47,7 +47,7 @@
    "problem": "The breaker keeps tripping every night.", "short": "Breaker keeps tripping", "ack": "", "need": "Breaker trips repeatedly", "title": "Tripping breaker",
    "problem_es": "El interruptor se dispara cada noche."},
   {"key": "ev_charger", "trade": "Electrical", "crew": "An electrician", "crew_es": "Un electricista", "window": ["day"],
-   "problem": "We want an EV charger installed.", "short": "EV charger install", "ack": "Happy to set that up", "need": "EV charger install", "title": "EV charger estimate",
+   "problem": "We want an EV charger installed.", "short": "EV charger install", "ack": "Happy to set that up", "need": "EV charger install", "title": "EV charger quote",
    "price_q": "an EV charger install"},
   {"key": "flicker", "trade": "Electrical", "crew": "An electrician", "crew_es": "Un electricista", "window": ["evening"], "safety": "electric",
    "problem": "The lights keep flickering all over the house.", "short": "Flickering lights", "ack": "", "need": "Lights flickering throughout", "title": "Flickering lights",

@@ -9,6 +9,15 @@ import json, os, re, sys, tempfile, contextlib, io
 import tts
 
 MAX_LEN = 30.5
+# Advance widths (px) of Inter 700 36px -- the calendar event line (#qT1 in stage.html), measured in Chromium.
+# The line shows about 560 px before it is cut off with an ellipsis; EVENT_MAX leaves a margin for kerning.
+INTER_700_36 = {"0": 24.3, "1": 15.5, "2": 22.7, "3": 23.2, "4": 24.3, "5": 22.4, "6": 23.4, "7": 21.6, "8": 23.4, "9": 23.4, " ": 8.5, "!": 12.2, "\"": 19.9, "#": 23.4, "$": 23.6, "%": 36.6, "&": 24.2, "'": 12.2, "(": 13.6, ")": 13.6, "*": 20.1, "+": 24.4, ",": 12.0, "-": 16.8, ".": 12.0, "/": 14.0, ":": 12.0, ";": 12.3, "<": 24.4, "=": 24.4, ">": 24.4, "?": 20.1, "@": 36.6, "A": 27.4, "B": 23.8, "C": 26.6, "D": 26.0, "E": 21.9, "F": 21.1, "G": 27.0, "H": 26.9, "I": 10.1, "J": 21.0, "K": 25.9, "L": 20.4, "M": 33.5, "N": 27.4, "O": 27.7, "P": 23.3, "Q": 28.0, "R": 23.6, "S": 23.6, "T": 24.0, "U": 26.4, "V": 27.4, "W": 38.1, "X": 26.6, "Y": 26.3, "Z": 23.9, "[": 13.6, "\\": 12.3, "]": 13.6, "^": 17.5, "_": 17.1, "`": 13.1, "a": 20.9, "b": 22.7, "c": 21.2, "d": 22.7, "e": 21.4, "f": 12.9, "g": 22.7, "h": 22.4, "i": 9.8, "j": 9.8, "k": 20.9, "l": 9.8, "m": 32.9, "n": 22.4, "o": 22.1, "p": 22.7, "q": 22.7, "r": 14.9, "s": 20.2, "t": 12.8, "u": 22.4, "v": 21.6, "w": 30.6, "x": 20.9, "y": 21.7, "z": 20.6, "{": 16.9, "|": 13.4, "}": 16.9, "~": 24.4, "·": 12.0, "’": 11.2, "é": 21.4, "á": 20.9, "í": 9.8, "ó": 22.1, "ñ": 22.4}
+EVENT_MAX = 550
+
+
+def event_px(text):
+    return sum(INTER_700_36.get(c, 24.0) for c in text)
+
 BANNED = re.compile(r"\b(shut (it|the)|turn (it|the) off|flip|reset|unplug|valve|breaker panel|touch the wire)", re.I)
 NEED = ("id", "format", "trade", "clock", "when", "business", "caller_name", "caller_gender", "lang",
         "hook", "lines", "booking", "lead", "result", "tags")
@@ -31,8 +40,8 @@ def problems(s):
         if re.search(r"\d", l.get("say", l["text"])) and s["lang"] == "en":
             out.append(f'digits in spoken text (add "say"): {l["text"]}')
     ev = f'{s["booking"]["time"]} · {s["booking"]["title"]}'
-    if len(ev) > 32:
-        out.append(f"calendar event text too long ({len(ev)} > 32 chars, gets cut off): {ev}")
+    if event_px(ev) > EVENT_MAX:
+        out.append(f"calendar event text too wide ({event_px(ev):.0f} px > {EVENT_MAX}, gets cut off): {ev}")
     if "mariontek" in json.dumps(s["lines"]).lower():
         out.append("agent must answer in the business's name, not Mariontek's")
     return out

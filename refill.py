@@ -255,7 +255,7 @@ class Maker:
                           (C, f"{addr}.", f"{addr_say}."),
                           (A, f"{crew} is booked {when_txt}.{tail}", f"{crew} is booked {when_say}.{tail}")]
         title = f"{e['title']} · {n}"
-        if len(f"{btime} · {title}") > 32:
+        if chk.event_px(f"{btime} · {title}") > chk.EVENT_MAX:
             title = e["title"]
         if crew == "A crew":
             result = f"Crew booked, {btime}"
