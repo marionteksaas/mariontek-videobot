@@ -2551,5 +2551,62 @@
   "tags": [
    "HVAC"
   ]
+ },
+ {
+  "id": "622_mc7_shingles",
+  "format": "save",
+  "trade": "Roofing",
+  "clock": "2:05 PM",
+  "when": "On a roof",
+  "business": "Goldenrod Roofing",
+  "caller_name": "Megan",
+  "caller_gender": "female",
+  "lang": "en",
+  "hook": [
+   "Missed call #7:",
+   "Shingles blown off at 2 PM."
+  ],
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Goldenrod Roofing. How can I help?"
+   },
+   {
+    "who": "caller",
+    "text": "Hi, it's Megan. Wind blew a bunch of shingles off."
+   },
+   {
+    "who": "ai",
+    "text": "We'll take a look, Megan. What's the address?"
+   },
+   {
+    "who": "caller",
+    "text": "900 Spruce Street.",
+    "say": "nine hundred Spruce Street."
+   },
+   {
+    "who": "ai",
+    "text": "An inspector is booked for Saturday at 11. They have your details.",
+    "say": "An inspector is booked for Saturday at eleven. They have your details."
+   }
+  ],
+  "booking": {
+   "cal": "Google",
+   "day": "Saturday",
+   "time": "11:00 AM",
+   "hour": 11,
+   "title": "Shingle damage",
+   "place": "900 Spruce St"
+  },
+  "lead": {
+   "name": "Megan",
+   "need": "Wind damage, shingles off",
+   "booked": "Saturday, 11:00 AM"
+  },
+  "result": "Inspection booked, 11:00 AM",
+  "tags": [
+   "Roofing"
+  ],
+  "src": "shingles"
  }
 ]
