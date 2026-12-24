@@ -1,11 +1,29 @@
-"""Pick the next script not yet released, write it to next.json, and write meta.json for posting."""
-import json, subprocess, sys
-done = set(subprocess.run(["gh", "release", "list", "--limit", "300", "--json", "tagName", "-q", ".[].tagName"],
-                          capture_output=True, text=True).stdout.split())
+"""Pick the next script not yet released, write it to next.json, and write meta.json for posting.
+
+Outputs (GitHub step outputs): id = the script to render ("" when the bank is empty -- the run then
+stops quietly instead of failing), left = scripts still waiting after this one.
+"""
+import json, os, subprocess, sys
+
+# check=True: if the release list can't be read, stop -- never re-render a video that already exists.
+done = set(subprocess.run(["gh", "release", "list", "--limit", "500", "--json", "tagName", "-q", ".[].tagName"],
+                          capture_output=True, text=True, check=True).stdout.split())
 scripts = json.load(open("scripts.json"))
-nxt = next((s for s in scripts if s["id"] not in done), None)
-if not nxt:
-    print("Script bank empty — add scripts to scripts.json"); sys.exit(1)
+waiting = [s for s in scripts if s["id"] not in done]
+
+
+def emit(**kv):
+    path = os.environ.get("GITHUB_OUTPUT")
+    if path:
+        with open(path, "a") as f:
+            f.write("".join(f"{k}={v}\n" for k, v in kv.items()))
+
+
+if not waiting:
+    print("Script bank empty -- no video this run. The Monday refill adds more (Actions > Refill script bank).")
+    emit(id="", left=0)
+    sys.exit(0)
+nxt = waiting[0]
 json.dump(nxt, open("next.json", "w"), ensure_ascii=False)
 
 fmt = nxt.get("format", "save")
@@ -24,4 +42,5 @@ caption = f'{what}\n{nxt["result"]}. Demo call.\n\n{body} 7-day free trial at ma
 meta = {"id": nxt["id"], "title": f'{" ".join(nxt["hook"])} | Mariontek AI receptionist (demo) #shorts'[:100],
         "caption": caption, "tags": nxt.get("tags", []) + ["AI receptionist", "small business", "Mariontek"]}
 json.dump(meta, open("meta.json", "w"), indent=1, ensure_ascii=False)
-print(nxt["id"])
+emit(id=nxt["id"], left=len(waiting) - 1)
+print(nxt["id"], f"({len(waiting) - 1} more waiting)")

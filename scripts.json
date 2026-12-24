@@ -1361,5 +1361,1195 @@
   "tags": [
    "Roofing"
   ]
+ },
+ {
+  "id": "601_mc1_burst_pipe",
+  "format": "save",
+  "trade": "Plumbing",
+  "clock": "2:10 AM",
+  "when": "Overnight",
+  "business": "Copperline Plumbing",
+  "caller_name": "Erin",
+  "caller_gender": "female",
+  "lang": "en",
+  "hook": [
+   "Missed call #1:",
+   "Burst pipe at 2 AM."
+  ],
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Copperline Plumbing, overnight line. What's happening?"
+   },
+   {
+    "who": "caller",
+    "text": "This is Erin. A pipe burst in the laundry room."
+   },
+   {
+    "who": "ai",
+    "text": "I'm flagging it as an emergency, Erin. What's the address?"
+   },
+   {
+    "who": "caller",
+    "text": "910 Linden Street.",
+    "say": "nine ten Linden Street."
+   },
+   {
+    "who": "ai",
+    "text": "A plumber is booked for 6 AM. They have your details.",
+    "say": "A plumber is booked for six A M. They have your details."
+   }
+  ],
+  "booking": {
+   "cal": "Google",
+   "day": "Today",
+   "time": "6:00 AM",
+   "hour": 6,
+   "title": "Burst pipe · emergency",
+   "place": "910 Linden St"
+  },
+  "lead": {
+   "name": "Erin",
+   "need": "Burst pipe, laundry room",
+   "booked": "Today, 6:00 AM"
+  },
+  "result": "Plumber booked, 6:00 AM",
+  "tags": [
+   "Plumbing"
+  ]
+ },
+ {
+  "id": "602_disaster_hail",
+  "format": "save",
+  "trade": "Roofing",
+  "clock": "4:25 PM",
+  "when": "Mid-storm",
+  "business": "Ironwood Roofing",
+  "caller_name": "Brian",
+  "caller_gender": "male",
+  "lang": "en",
+  "hook": [
+   "Hail hits at 4 PM.",
+   "Then the phone rings."
+  ],
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Ironwood Roofing. How can I help?"
+   },
+   {
+    "who": "caller",
+    "text": "Hi, it's Brian. Hail cracked a skylight and it's dripping."
+   },
+   {
+    "who": "ai",
+    "text": "Let's get it inspected, Brian. What's the address?"
+   },
+   {
+    "who": "caller",
+    "text": "64 Juniper Road.",
+    "say": "sixty four Juniper Road."
+   },
+   {
+    "who": "ai",
+    "text": "An inspector is booked for 8 tomorrow morning.",
+    "say": "An inspector is booked for eight tomorrow morning."
+   }
+  ],
+  "booking": {
+   "cal": "Outlook",
+   "day": "Tomorrow",
+   "time": "8:00 AM",
+   "hour": 8,
+   "title": "Hail damage · skylight",
+   "place": "64 Juniper Rd"
+  },
+  "lead": {
+   "name": "Brian",
+   "need": "Skylight cracked by hail, leaking",
+   "booked": "Tomorrow, 8:00 AM"
+  },
+  "result": "Inspection booked, 8:00 AM",
+  "tags": [
+   "Roofing"
+  ]
+ },
+ {
+  "id": "603_try_break_hvac",
+  "format": "save",
+  "trade": "HVAC",
+  "clock": "9:30 PM",
+  "when": "After hours",
+  "business": "Polar Point HVAC",
+  "caller_name": "Steve",
+  "caller_gender": "male",
+  "lang": "en",
+  "hook": [
+   "Try to break it.",
+   "Caller tests the AI."
+  ],
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Polar Point HVAC. How can I help?"
+   },
+   {
+    "who": "caller",
+    "text": "Am I talking to a robot?"
+   },
+   {
+    "who": "ai",
+    "text": "I'm the AI receptionist here. I can book your repair now."
+   },
+   {
+    "who": "caller",
+    "text": "Fine. Steve, 14 Canyon Road. AC's dead. Make it Friday.",
+    "say": "Fine. Steve, fourteen Canyon Road. AC's dead. Make it Friday."
+   },
+   {
+    "who": "ai",
+    "text": "Done, Steve. Friday at 9. The tech has your notes.",
+    "say": "Done, Steve. Friday at nine. The tech has your notes."
+   }
+  ],
+  "booking": {
+   "cal": "Google",
+   "day": "Friday",
+   "time": "9:00 AM",
+   "hour": 9,
+   "title": "AC dead · Steve",
+   "place": "14 Canyon Rd"
+  },
+  "lead": {
+   "name": "Steve",
+   "need": "AC not running",
+   "booked": "Friday, 9:00 AM"
+  },
+  "result": "Booked Friday, 9:00 AM",
+  "tags": [
+   "HVAC"
+  ]
+ },
+ {
+  "id": "604_voicemail_electric",
+  "format": "compare",
+  "trade": "Electrical",
+  "clock": "6:15 PM",
+  "when": "After hours",
+  "business": "Amperline Electric",
+  "caller_name": "Julie",
+  "caller_gender": "female",
+  "lang": "en",
+  "hook": [
+   "Rate my voicemail.",
+   "Now hear it answered."
+  ],
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Amperline Electric. How can I help?"
+   },
+   {
+    "who": "caller",
+    "text": "Hi, it's Julie. My kitchen lights keep flickering."
+   },
+   {
+    "who": "ai",
+    "text": "Let's get an electrician out, Julie. What's the address?"
+   },
+   {
+    "who": "caller",
+    "text": "230 Fir Street.",
+    "say": "two thirty Fir Street."
+   },
+   {
+    "who": "ai",
+    "text": "You're booked for 10 tomorrow morning.",
+    "say": "You're booked for ten tomorrow morning."
+   }
+  ],
+  "booking": {
+   "cal": "Outlook",
+   "day": "Tomorrow",
+   "time": "10:00 AM",
+   "hour": 10,
+   "title": "Flickering lights",
+   "place": "230 Fir St"
+  },
+  "lead": {
+   "name": "Julie",
+   "need": "Kitchen lights flickering",
+   "booked": "Tomorrow, 10:00 AM"
+  },
+  "result": "Booked for 10:00 AM",
+  "tags": [
+   "Electrical"
+  ]
+ },
+ {
+  "id": "605_es_garage",
+  "format": "spanish",
+  "trade": "Garage Doors",
+  "clock": "7:05 AM",
+  "when": "Before opening",
+  "business": "Pronto Garage Doors",
+  "caller_name": "Javier",
+  "caller_gender": "male",
+  "lang": "es",
+  "hook": [
+   "Garage door stuck at 7 AM.",
+   "Caller speaks Spanish."
+  ],
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Pronto Garage Doors. How can I help?",
+    "say": "Pronto Garage Doors. ¿En qué le puedo ayudar?"
+   },
+   {
+    "who": "caller",
+    "text": "I'm Javier. My garage door won't open.",
+    "say": "Soy Javier. La puerta del garaje no abre."
+   },
+   {
+    "who": "ai",
+    "text": "I'll help, Javier. What's your address?",
+    "say": "Le ayudo, Javier. ¿Cuál es su dirección?"
+   },
+   {
+    "who": "caller",
+    "text": "77 Vista Drive.",
+    "say": "Setenta y siete, Vista Drive."
+   },
+   {
+    "who": "ai",
+    "text": "A technician is booked for 9 this morning.",
+    "say": "Un técnico quedó agendado para las nueve de esta mañana."
+   }
+  ],
+  "booking": {
+   "cal": "Google",
+   "day": "Today",
+   "time": "9:00 AM",
+   "hour": 9,
+   "title": "Door stuck · Javier",
+   "place": "77 Vista Dr"
+  },
+  "lead": {
+   "name": "Javier",
+   "need": "Garage door won't open (call in Spanish)",
+   "booked": "Today, 9:00 AM"
+  },
+  "result": "Tech booked for 9:00 AM",
+  "tags": [
+   "Garage Doors",
+   "Spanish"
+  ]
+ },
+ {
+  "id": "606_mc2_septic",
+  "format": "save",
+  "trade": "Septic",
+  "clock": "8:50 PM",
+  "when": "After hours",
+  "business": "Greenfield Septic",
+  "caller_name": "Amy",
+  "caller_gender": "female",
+  "lang": "en",
+  "hook": [
+   "Missed call #2:",
+   "Septic alarm going off."
+  ],
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Greenfield Septic. How can I help?"
+   },
+   {
+    "who": "caller",
+    "text": "Hi, it's Amy. Our septic alarm is beeping and won't stop."
+   },
+   {
+    "who": "ai",
+    "text": "We'll get it checked, Amy. What's the address?"
+   },
+   {
+    "who": "caller",
+    "text": "4 Prairie Lane.",
+    "say": "four Prairie Lane."
+   },
+   {
+    "who": "ai",
+    "text": "A tech is booked for 8 tomorrow morning.",
+    "say": "A tech is booked for eight tomorrow morning."
+   }
+  ],
+  "booking": {
+   "cal": "Outlook",
+   "day": "Tomorrow",
+   "time": "8:00 AM",
+   "hour": 8,
+   "title": "Septic alarm · Amy",
+   "place": "4 Prairie Ln"
+  },
+  "lead": {
+   "name": "Amy",
+   "need": "Septic alarm sounding",
+   "booked": "Tomorrow, 8:00 AM"
+  },
+  "result": "Booked for 8:00 AM",
+  "tags": [
+   "Septic"
+  ]
+ },
+ {
+  "id": "607_disaster_tree",
+  "format": "save",
+  "trade": "Tree Service",
+  "clock": "5:40 PM",
+  "when": "Crew on a job",
+  "business": "Cedar Ridge Tree Care",
+  "caller_name": "Tony",
+  "caller_gender": "male",
+  "lang": "en",
+  "hook": [
+   "Wind drops a tree.",
+   "Then the phone rings."
+  ],
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Cedar Ridge Tree Care. How can I help?"
+   },
+   {
+    "who": "caller",
+    "text": "This is Tony. Wind knocked a tree across my driveway."
+   },
+   {
+    "who": "ai",
+    "text": "We'll send a crew, Tony. Anyone hurt, or lines down?"
+   },
+   {
+    "who": "caller",
+    "text": "No. Just the tree. 58 Hawthorn Court.",
+    "say": "No. Just the tree. fifty eight Hawthorn Court."
+   },
+   {
+    "who": "ai",
+    "text": "Good. A crew is booked for 7:30 tomorrow morning.",
+    "say": "Good. A crew is booked for seven thirty tomorrow morning."
+   }
+  ],
+  "booking": {
+   "cal": "Google",
+   "day": "Tomorrow",
+   "time": "7:30 AM",
+   "hour": 7.5,
+   "title": "Tree down · Tony",
+   "place": "58 Hawthorn Ct"
+  },
+  "lead": {
+   "name": "Tony",
+   "need": "Tree down across driveway",
+   "booked": "Tomorrow, 7:30 AM"
+  },
+  "result": "Crew booked, 7:30 AM",
+  "tags": [
+   "Tree Service"
+  ]
+ },
+ {
+  "id": "608_mc3_washer",
+  "format": "save",
+  "trade": "Appliance Repair",
+  "clock": "7:25 PM",
+  "when": "After hours",
+  "business": "Reliant Appliance Repair",
+  "caller_name": "Heather",
+  "caller_gender": "female",
+  "lang": "en",
+  "hook": [
+   "Missed call #3:",
+   "Washer won't drain."
+  ],
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Reliant Appliance Repair. How can I help?"
+   },
+   {
+    "who": "caller",
+    "text": "Hi, it's Heather. My washer won't drain and there's water on the floor."
+   },
+   {
+    "who": "ai",
+    "text": "Let's get it fixed, Heather. What's the address?"
+   },
+   {
+    "who": "caller",
+    "text": "315 Walnut Street.",
+    "say": "three fifteen Walnut Street."
+   },
+   {
+    "who": "ai",
+    "text": "A technician is booked for 9 tomorrow morning.",
+    "say": "A technician is booked for nine tomorrow morning."
+   }
+  ],
+  "booking": {
+   "cal": "Outlook",
+   "day": "Tomorrow",
+   "time": "9:00 AM",
+   "hour": 9,
+   "title": "Washer won't drain",
+   "place": "315 Walnut St"
+  },
+  "lead": {
+   "name": "Heather",
+   "need": "Washer won't drain, water on floor",
+   "booked": "Tomorrow, 9:00 AM"
+  },
+  "result": "Booked for 9:00 AM",
+  "tags": [
+   "Appliance Repair"
+  ]
+ },
+ {
+  "id": "609_disaster_backup",
+  "format": "save",
+  "trade": "Plumbing",
+  "clock": "6:35 PM",
+  "when": "Holiday weekend",
+  "business": "Bayside Plumbing",
+  "caller_name": "Laura",
+  "caller_gender": "female",
+  "lang": "en",
+  "hook": [
+   "Dinner for 12. Toilet backs up.",
+   "Then the phone rings."
+  ],
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Bayside Plumbing, holiday line. How can I help?"
+   },
+   {
+    "who": "caller",
+    "text": "Hi, it's Laura. The toilet backed up and we have guests."
+   },
+   {
+    "who": "ai",
+    "text": "I'll flag it urgent, Laura. What's the address?"
+   },
+   {
+    "who": "caller",
+    "text": "702 Spruce Avenue.",
+    "say": "seven oh two Spruce Avenue."
+   },
+   {
+    "who": "ai",
+    "text": "A plumber is booked for 8 tonight. They have your details.",
+    "say": "A plumber is booked for eight tonight. They have your details."
+   }
+  ],
+  "booking": {
+   "cal": "Google",
+   "day": "Tonight",
+   "time": "8:00 PM",
+   "hour": 20,
+   "title": "Toilet backup · urgent",
+   "place": "702 Spruce Ave"
+  },
+  "lead": {
+   "name": "Laura",
+   "need": "Toilet backed up, guests over",
+   "booked": "Tonight, 8:00 PM"
+  },
+  "result": "Plumber booked, 8:00 PM",
+  "tags": [
+   "Plumbing"
+  ]
+ },
+ {
+  "id": "610_try_break_locksmith",
+  "format": "save",
+  "trade": "Locksmith",
+  "clock": "11:05 PM",
+  "when": "After hours",
+  "business": "Ironclad Lock & Key",
+  "caller_name": "Jake",
+  "caller_gender": "male",
+  "lang": "en",
+  "hook": [
+   "Try to break it.",
+   "Caller changes the address."
+  ],
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Ironclad Lock and Key. How can I help?"
+   },
+   {
+    "who": "caller",
+    "text": "Locked out. It's Jake, 19 Pearl Street. Wait, I'm at my office. 500 Main.",
+    "say": "Locked out. It's Jake, nineteen Pearl Street. Wait, I'm at my office. five hundred Main."
+   },
+   {
+    "who": "ai",
+    "text": "Got it, Jake. 500 Main, not Pearl. Car or building?",
+    "say": "Got it, Jake. five hundred Main, not Pearl. Car or building?"
+   },
+   {
+    "who": "caller",
+    "text": "The building."
+   },
+   {
+    "who": "ai",
+    "text": "A tech is booked for 11:45 tonight at 500 Main.",
+    "say": "A tech is booked for eleven forty five tonight at five hundred Main."
+   }
+  ],
+  "booking": {
+   "cal": "Outlook",
+   "day": "Tonight",
+   "time": "11:45 PM",
+   "hour": 23.75,
+   "title": "Lockout · office",
+   "place": "500 Main St"
+  },
+  "lead": {
+   "name": "Jake",
+   "need": "Locked out of office building",
+   "booked": "Tonight, 11:45 PM"
+  },
+  "result": "Tech booked, 11:45 PM",
+  "tags": [
+   "Locksmith"
+  ]
+ },
+ {
+  "id": "611_voicemail_pest",
+  "format": "compare",
+  "trade": "Pest Control",
+  "clock": "8:20 PM",
+  "when": "After hours",
+  "business": "Shieldline Pest Control",
+  "caller_name": "Melissa",
+  "caller_gender": "female",
+  "lang": "en",
+  "hook": [
+   "Rate this voicemail.",
+   "Then rate this call."
+  ],
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Shieldline Pest Control. How can I help?"
+   },
+   {
+    "who": "caller",
+    "text": "Hi, it's Melissa. Wasps are nesting by our front door."
+   },
+   {
+    "who": "ai",
+    "text": "We'll take care of it, Melissa. What's the address?"
+   },
+   {
+    "who": "caller",
+    "text": "1180 Orchard Road.",
+    "say": "eleven eighty Orchard Road."
+   },
+   {
+    "who": "ai",
+    "text": "A technician is booked for 10 tomorrow morning.",
+    "say": "A technician is booked for ten tomorrow morning."
+   }
+  ],
+  "booking": {
+   "cal": "Google",
+   "day": "Tomorrow",
+   "time": "10:00 AM",
+   "hour": 10,
+   "title": "Wasp nest · Melissa",
+   "place": "1180 Orchard Rd"
+  },
+  "lead": {
+   "name": "Melissa",
+   "need": "Wasps nesting by front door",
+   "booked": "Tomorrow, 10:00 AM"
+  },
+  "result": "Booked for 10:00 AM",
+  "tags": [
+   "Pest Control"
+  ]
+ },
+ {
+  "id": "612_es_heat",
+  "format": "spanish",
+  "trade": "HVAC",
+  "clock": "10:05 PM",
+  "when": "After hours",
+  "business": "Alpine Heating",
+  "caller_name": "Pedro",
+  "caller_gender": "male",
+  "lang": "es",
+  "hook": [
+   "No heat at 10 PM.",
+   "Caller speaks Spanish."
+  ],
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Alpine Heating. How can I help?",
+    "say": "Alpine Heating. ¿En qué le puedo ayudar?"
+   },
+   {
+    "who": "caller",
+    "text": "I'm Pedro. The heat stopped working.",
+    "say": "Soy Pedro. La calefacción dejó de funcionar."
+   },
+   {
+    "who": "ai",
+    "text": "I'll help, Pedro. What's your address?",
+    "say": "Le ayudo, Pedro. ¿Cuál es su dirección?"
+   },
+   {
+    "who": "caller",
+    "text": "15 Oak Avenue.",
+    "say": "Quince, Oak Avenue."
+   },
+   {
+    "who": "ai",
+    "text": "A technician is booked for 8 tomorrow morning.",
+    "say": "Un técnico quedó agendado para mañana a las ocho."
+   }
+  ],
+  "booking": {
+   "cal": "Outlook",
+   "day": "Tomorrow",
+   "time": "8:00 AM",
+   "hour": 8,
+   "title": "No heat · Pedro",
+   "place": "15 Oak Ave"
+  },
+  "lead": {
+   "name": "Pedro",
+   "need": "No heat (call in Spanish)",
+   "booked": "Tomorrow, 8:00 AM"
+  },
+  "result": "Booked for 8:00 AM",
+  "tags": [
+   "HVAC",
+   "Spanish"
+  ]
+ },
+ {
+  "id": "613_mc4_gutter",
+  "format": "save",
+  "trade": "Gutters",
+  "clock": "3:45 PM",
+  "when": "Crew on a roof",
+  "business": "Clearflow Gutters",
+  "caller_name": "Ryan",
+  "caller_gender": "male",
+  "lang": "en",
+  "hook": [
+   "Missed call #4:",
+   "Gutter torn loose."
+  ],
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Clearflow Gutters. How can I help?"
+   },
+   {
+    "who": "caller",
+    "text": "Hey, it's Ryan. The storm tore a gutter off the house."
+   },
+   {
+    "who": "ai",
+    "text": "We'll get it repaired, Ryan. What's the address?"
+   },
+   {
+    "who": "caller",
+    "text": "81 Ridge Road.",
+    "say": "eighty one Ridge Road."
+   },
+   {
+    "who": "ai",
+    "text": "A repair is booked for Tuesday at 1.",
+    "say": "A repair is booked for Tuesday at one."
+   }
+  ],
+  "booking": {
+   "cal": "Google",
+   "day": "Tuesday",
+   "time": "1:00 PM",
+   "hour": 13,
+   "title": "Gutter repair · Ryan",
+   "place": "81 Ridge Rd"
+  },
+  "lead": {
+   "name": "Ryan",
+   "need": "Gutter torn off in storm",
+   "booked": "Tuesday, 1:00 PM"
+  },
+  "result": "Repair booked, Tuesday 1:00 PM",
+  "tags": [
+   "Gutters"
+  ]
+ },
+ {
+  "id": "614_disaster_outlet",
+  "format": "save",
+  "trade": "Electrical",
+  "clock": "6:50 PM",
+  "when": "After hours",
+  "business": "Kilowatt Electric",
+  "caller_name": "Grace",
+  "caller_gender": "female",
+  "lang": "en",
+  "hook": [
+   "Outlet sparks at dinner.",
+   "Then the phone rings."
+  ],
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Kilowatt Electric. How can I help?"
+   },
+   {
+    "who": "caller",
+    "text": "Hi, it's Grace. An outlet sparked and now it's dead."
+   },
+   {
+    "who": "ai",
+    "text": "Any smoke or burning smell? If so, call 911.",
+    "say": "Any smoke or burning smell? If so, call nine one one."
+   },
+   {
+    "who": "caller",
+    "text": "No, nothing like that. 46 Elm Court.",
+    "say": "No, nothing like that. forty six Elm Court."
+   },
+   {
+    "who": "ai",
+    "text": "Good. An electrician is booked for 8 tomorrow morning.",
+    "say": "Good. An electrician is booked for eight tomorrow morning."
+   }
+  ],
+  "booking": {
+   "cal": "Outlook",
+   "day": "Tomorrow",
+   "time": "8:00 AM",
+   "hour": 8,
+   "title": "Dead outlet · Grace",
+   "place": "46 Elm Ct"
+  },
+  "lead": {
+   "name": "Grace",
+   "need": "Outlet sparked, now dead",
+   "booked": "Tomorrow, 8:00 AM"
+  },
+  "result": "Booked for 8:00 AM",
+  "tags": [
+   "Electrical"
+  ]
+ },
+ {
+  "id": "615_mc5_ceiling",
+  "format": "save",
+  "trade": "Water Restoration",
+  "clock": "1:30 AM",
+  "when": "Overnight",
+  "business": "Rapid Dry Restoration",
+  "caller_name": "Nancy",
+  "caller_gender": "female",
+  "lang": "en",
+  "hook": [
+   "Missed call #5:",
+   "Water through the ceiling."
+  ],
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Rapid Dry Restoration, overnight line. How can I help?"
+   },
+   {
+    "who": "caller",
+    "text": "It's Nancy. Water is coming through my ceiling from upstairs."
+   },
+   {
+    "who": "ai",
+    "text": "We'll get a crew moving, Nancy. What's the address?"
+   },
+   {
+    "who": "caller",
+    "text": "6 Harbor Lane.",
+    "say": "six Harbor Lane."
+   },
+   {
+    "who": "ai",
+    "text": "A crew is booked for 7 this morning. They have your details.",
+    "say": "A crew is booked for seven this morning. They have your details."
+   }
+  ],
+  "booking": {
+   "cal": "Google",
+   "day": "Today",
+   "time": "7:00 AM",
+   "hour": 7,
+   "title": "Ceiling leak · urgent",
+   "place": "6 Harbor Ln"
+  },
+  "lead": {
+   "name": "Nancy",
+   "need": "Water through ceiling from upstairs",
+   "booked": "Today, 7:00 AM"
+  },
+  "result": "Crew booked, 7:00 AM",
+  "tags": [
+   "Water Restoration"
+  ]
+ },
+ {
+  "id": "616_disaster_spring",
+  "format": "save",
+  "trade": "Garage Doors",
+  "clock": "6:20 AM",
+  "when": "Before opening",
+  "business": "Summit Overhead Doors",
+  "caller_name": "Eric",
+  "caller_gender": "male",
+  "lang": "en",
+  "hook": [
+   "Garage spring snaps.",
+   "Then the phone rings."
+  ],
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Summit Overhead Doors. How can I help?"
+   },
+   {
+    "who": "caller",
+    "text": "This is Eric. A spring snapped and the door won't lift."
+   },
+   {
+    "who": "ai",
+    "text": "Got it, Eric. A tech will handle it. What's the address?"
+   },
+   {
+    "who": "caller",
+    "text": "290 Aspen Street.",
+    "say": "two ninety Aspen Street."
+   },
+   {
+    "who": "ai",
+    "text": "A tech is booked for 8:30 this morning.",
+    "say": "A tech is booked for eight thirty this morning."
+   }
+  ],
+  "booking": {
+   "cal": "Outlook",
+   "day": "Today",
+   "time": "8:30 AM",
+   "hour": 8.5,
+   "title": "Broken spring · Eric",
+   "place": "290 Aspen St"
+  },
+  "lead": {
+   "name": "Eric",
+   "need": "Spring snapped, door won't lift",
+   "booked": "Today, 8:30 AM"
+  },
+  "result": "Booked for 8:30 AM",
+  "tags": [
+   "Garage Doors"
+  ]
+ },
+ {
+  "id": "617_try_break_price",
+  "format": "save",
+  "trade": "Plumbing",
+  "clock": "7:45 PM",
+  "when": "After hours",
+  "business": "Keystone Plumbing",
+  "caller_name": "Olivia",
+  "caller_gender": "female",
+  "lang": "en",
+  "hook": [
+   "Try to break it.",
+   "Caller wants an exact price."
+  ],
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Keystone Plumbing. How can I help?"
+   },
+   {
+    "who": "caller",
+    "text": "How much to fix a leaky faucet? Exact number."
+   },
+   {
+    "who": "ai",
+    "text": "The plumber quotes on site. I can book the visit now."
+   },
+   {
+    "who": "caller",
+    "text": "Okay. Olivia, 33 Bay Street. Saturday.",
+    "say": "Okay. Olivia, thirty three Bay Street. Saturday."
+   },
+   {
+    "who": "ai",
+    "text": "You're booked Saturday at 10, Olivia. The quote comes on site.",
+    "say": "You're booked Saturday at ten, Olivia. The quote comes on site."
+   }
+  ],
+  "booking": {
+   "cal": "Google",
+   "day": "Saturday",
+   "time": "10:00 AM",
+   "hour": 10,
+   "title": "Faucet leak · Olivia",
+   "place": "33 Bay St"
+  },
+  "lead": {
+   "name": "Olivia",
+   "need": "Leaky faucet, wants a quote",
+   "booked": "Saturday, 10:00 AM"
+  },
+  "result": "Booked Saturday, 10:00 AM",
+  "tags": [
+   "Plumbing"
+  ]
+ },
+ {
+  "id": "618_voicemail_chimney",
+  "format": "compare",
+  "trade": "Chimney",
+  "clock": "5:30 PM",
+  "when": "After hours",
+  "business": "Brickhouse Chimney",
+  "caller_name": "Sam",
+  "caller_gender": "male",
+  "lang": "en",
+  "hook": [
+   "Your voicemail vs. this.",
+   "You be the judge."
+  ],
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Brickhouse Chimney. How can I help?"
+   },
+   {
+    "who": "caller",
+    "text": "Hi, it's Sam. We want the chimney inspected before we light a fire."
+   },
+   {
+    "who": "ai",
+    "text": "Smart call, Sam. What's the address?"
+   },
+   {
+    "who": "caller",
+    "text": "12 Mill Road.",
+    "say": "twelve Mill Road."
+   },
+   {
+    "who": "ai",
+    "text": "Your inspection is booked for Thursday at 11.",
+    "say": "Your inspection is booked for Thursday at eleven."
+   }
+  ],
+  "booking": {
+   "cal": "Outlook",
+   "day": "Thursday",
+   "time": "11:00 AM",
+   "hour": 11,
+   "title": "Chimney inspection",
+   "place": "12 Mill Rd"
+  },
+  "lead": {
+   "name": "Sam",
+   "need": "Chimney inspection before first fire",
+   "booked": "Thursday, 11:00 AM"
+  },
+  "result": "Inspection booked, Thursday 11:00 AM",
+  "tags": [
+   "Chimney"
+  ]
+ },
+ {
+  "id": "619_es_branch",
+  "format": "spanish",
+  "trade": "Tree Service",
+  "clock": "6:10 PM",
+  "when": "After hours",
+  "business": "Evergreen Tree Service",
+  "caller_name": "Juan",
+  "caller_gender": "male",
+  "lang": "es",
+  "hook": [
+   "Branch on the roof at 6 PM.",
+   "Caller speaks Spanish."
+  ],
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Evergreen Tree Service. How can I help?",
+    "say": "Evergreen Tree Service. ¿En qué le puedo ayudar?"
+   },
+   {
+    "who": "caller",
+    "text": "I'm Juan. A big branch fell on my roof.",
+    "say": "Soy Juan. Una rama grande cayó sobre mi techo."
+   },
+   {
+    "who": "ai",
+    "text": "I'll help, Juan. What's your address?",
+    "say": "Le ayudo, Juan. ¿Cuál es su dirección?"
+   },
+   {
+    "who": "caller",
+    "text": "940 Lake Road.",
+    "say": "Novecientos cuarenta, Lake Road."
+   },
+   {
+    "who": "ai",
+    "text": "A crew is booked for 8 tomorrow morning.",
+    "say": "Un equipo quedó agendado para mañana a las ocho."
+   }
+  ],
+  "booking": {
+   "cal": "Google",
+   "day": "Tomorrow",
+   "time": "8:00 AM",
+   "hour": 8,
+   "title": "Branch on roof · Juan",
+   "place": "940 Lake Rd"
+  },
+  "lead": {
+   "name": "Juan",
+   "need": "Branch fell on roof (call in Spanish)",
+   "booked": "Tomorrow, 8:00 AM"
+  },
+  "result": "Crew booked, 8:00 AM",
+  "tags": [
+   "Tree Service",
+   "Spanish"
+  ]
+ },
+ {
+  "id": "620_mc6_mice",
+  "format": "save",
+  "trade": "Pest Control",
+  "clock": "9:15 PM",
+  "when": "After hours",
+  "business": "Northstar Pest",
+  "caller_name": "Kelly",
+  "caller_gender": "female",
+  "lang": "en",
+  "hook": [
+   "Missed call #6:",
+   "Mice in the pantry."
+  ],
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Northstar Pest. How can I help?"
+   },
+   {
+    "who": "caller",
+    "text": "Hi, it's Kelly. We've got mice in the pantry."
+   },
+   {
+    "who": "ai",
+    "text": "We'll get that handled, Kelly. What's the address?"
+   },
+   {
+    "who": "caller",
+    "text": "57 Rose Lane.",
+    "say": "fifty seven Rose Lane."
+   },
+   {
+    "who": "ai",
+    "text": "A technician is booked for 11 tomorrow morning.",
+    "say": "A technician is booked for eleven tomorrow morning."
+   }
+  ],
+  "booking": {
+   "cal": "Outlook",
+   "day": "Tomorrow",
+   "time": "11:00 AM",
+   "hour": 11,
+   "title": "Mice · pantry",
+   "place": "57 Rose Ln"
+  },
+  "lead": {
+   "name": "Kelly",
+   "need": "Mice in the pantry",
+   "booked": "Tomorrow, 11:00 AM"
+  },
+  "result": "Booked for 11:00 AM",
+  "tags": [
+   "Pest Control"
+  ]
+ },
+ {
+  "id": "621_disaster_ice",
+  "format": "save",
+  "trade": "HVAC",
+  "clock": "6:05 AM",
+  "when": "Before opening",
+  "business": "Frontier Heating & Air",
+  "caller_name": "Wendy",
+  "caller_gender": "female",
+  "lang": "en",
+  "hook": [
+   "Ice storm. Heat pump freezes.",
+   "Then the phone rings."
+  ],
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Frontier Heating and Air. How can I help?"
+   },
+   {
+    "who": "caller",
+    "text": "Hi, it's Wendy. The heat pump is iced over and blowing cold."
+   },
+   {
+    "who": "ai",
+    "text": "Let's get it looked at, Wendy. What's the address?"
+   },
+   {
+    "who": "caller",
+    "text": "38 Summit Drive.",
+    "say": "thirty eight Summit Drive."
+   },
+   {
+    "who": "ai",
+    "text": "A tech is booked for 9 this morning. They have your details.",
+    "say": "A tech is booked for nine this morning. They have your details."
+   }
+  ],
+  "booking": {
+   "cal": "Google",
+   "day": "Today",
+   "time": "9:00 AM",
+   "hour": 9,
+   "title": "Heat pump iced · Wendy",
+   "place": "38 Summit Dr"
+  },
+  "lead": {
+   "name": "Wendy",
+   "need": "Heat pump iced over, blowing cold",
+   "booked": "Today, 9:00 AM"
+  },
+  "result": "Booked for 9:00 AM",
+  "tags": [
+   "HVAC"
+  ]
  }
 ]
