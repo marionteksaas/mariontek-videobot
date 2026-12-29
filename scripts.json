@@ -2608,5 +2608,237 @@
    "Roofing"
   ],
   "src": "shingles"
+ },
+ {
+  "id": "623_disaster_dishwasher",
+  "format": "save",
+  "trade": "Appliance Repair",
+  "clock": "9:20 PM",
+  "when": "After hours",
+  "business": "Northgate Appliance",
+  "caller_name": "Emma",
+  "caller_gender": "female",
+  "lang": "en",
+  "hook": [
+   "The dishwasher floods the kitchen.",
+   "Then the phone rings."
+  ],
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Northgate Appliance. How can I help?"
+   },
+   {
+    "who": "caller",
+    "text": "This is Emma. The dishwasher is leaking all over the floor."
+   },
+   {
+    "who": "ai",
+    "text": "Let's get it fixed, Emma. What's the address?"
+   },
+   {
+    "who": "caller",
+    "text": "993 Walnut Street.",
+    "say": "nine ninety three Walnut Street."
+   },
+   {
+    "who": "ai",
+    "text": "A technician is booked for 7:30 tomorrow morning. They have your details.",
+    "say": "A technician is booked for seven thirty tomorrow morning. They have your details."
+   }
+  ],
+  "booking": {
+   "cal": "Google",
+   "day": "Tomorrow",
+   "time": "7:30 AM",
+   "hour": 7.5,
+   "title": "Dishwasher leak",
+   "place": "993 Walnut St"
+  },
+  "lead": {
+   "name": "Emma",
+   "need": "Dishwasher leaking",
+   "booked": "Tomorrow, 7:30 AM"
+  },
+  "result": "Booked for 7:30 AM",
+  "tags": [
+   "Appliance Repair"
+  ],
+  "src": "dishwasher"
+ },
+ {
+  "id": "624_try_gutters_over",
+  "format": "save",
+  "trade": "Gutters",
+  "clock": "11:05 AM",
+  "when": "On a job",
+  "business": "Pinnacle Gutters",
+  "caller_name": "Helen",
+  "caller_gender": "female",
+  "lang": "en",
+  "hook": [
+   "Try to break it.",
+   "Caller wants an exact price."
+  ],
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Pinnacle Gutters. How can I help?"
+   },
+   {
+    "who": "caller",
+    "text": "How much for cleaning the gutters? Exact number."
+   },
+   {
+    "who": "ai",
+    "text": "The crew quotes on site. I can book the visit now."
+   },
+   {
+    "who": "caller",
+    "text": "Okay. Helen, 1339 Grove Lane. Tuesday.",
+    "say": "Okay. Helen, thirteen thirty nine Grove Lane. Tuesday."
+   },
+   {
+    "who": "ai",
+    "text": "You're booked Tuesday at 1, Helen. The quote comes on site.",
+    "say": "You're booked Tuesday at one, Helen. The quote comes on site."
+   }
+  ],
+  "booking": {
+   "cal": "Outlook",
+   "day": "Tuesday",
+   "time": "1:00 PM",
+   "hour": 13,
+   "title": "Gutter cleaning",
+   "place": "1339 Grove Ln"
+  },
+  "lead": {
+   "name": "Helen",
+   "need": "Gutters overflowing",
+   "booked": "Tuesday, 1:00 PM"
+  },
+  "result": "Crew booked, 1:00 PM",
+  "tags": [
+   "Gutters"
+  ],
+  "src": "gutters_over"
+ },
+ {
+  "id": "625_vm_frozen_pipes",
+  "format": "compare",
+  "trade": "Plumbing",
+  "clock": "6:20 AM",
+  "when": "Before opening",
+  "business": "Landmark Plumbing",
+  "caller_name": "Sarah",
+  "caller_gender": "female",
+  "lang": "en",
+  "hook": [
+   "Voicemail gets one star.",
+   "This call gets five."
+  ],
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Landmark Plumbing. How can I help?"
+   },
+   {
+    "who": "caller",
+    "text": "Hi, it's Sarah. Our pipes froze. No water at all."
+   },
+   {
+    "who": "ai",
+    "text": "We'll get someone out, Sarah. What's the address?"
+   },
+   {
+    "who": "caller",
+    "text": "2 Meadow Drive.",
+    "say": "two Meadow Drive."
+   },
+   {
+    "who": "ai",
+    "text": "A plumber is booked for 8:30 this morning. They have your details.",
+    "say": "A plumber is booked for eight thirty this morning. They have your details."
+   }
+  ],
+  "booking": {
+   "cal": "Google",
+   "day": "Today",
+   "time": "8:30 AM",
+   "hour": 8.5,
+   "title": "Frozen pipes · Sarah",
+   "place": "2 Meadow Dr"
+  },
+  "lead": {
+   "name": "Sarah",
+   "need": "Frozen pipes, no water",
+   "booked": "Today, 8:30 AM"
+  },
+  "result": "Booked for 8:30 AM",
+  "tags": [
+   "Plumbing"
+  ],
+  "src": "frozen_pipes"
+ },
+ {
+  "id": "626_es_sump_pump",
+  "format": "spanish",
+  "trade": "Plumbing",
+  "clock": "1:30 AM",
+  "when": "Overnight",
+  "business": "Highland Plumbing",
+  "caller_name": "José",
+  "caller_gender": "male",
+  "lang": "es",
+  "hook": [
+   "Sump pump down at 1 AM.",
+   "Caller speaks Spanish."
+  ],
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Highland Plumbing. How can I help?",
+    "say": "Highland Plumbing. ¿En qué le puedo ayudar?"
+   },
+   {
+    "who": "caller",
+    "text": "I'm José. The sump pump quit and the basement's filling.",
+    "say": "Soy José. La bomba del sótano dejó de funcionar."
+   },
+   {
+    "who": "ai",
+    "text": "I'll help, José. What's your address?",
+    "say": "Le ayudo, José. ¿Cuál es su dirección?"
+   },
+   {
+    "who": "caller",
+    "text": "270 Meadow Way.",
+    "say": "Doscientos setenta, Meadow Way."
+   },
+   {
+    "who": "ai",
+    "text": "A plumber is booked for 2:30 this morning.",
+    "say": "Un plomero quedó agendado para las dos y media de esta mañana."
+   }
+  ],
+  "booking": {
+   "cal": "Outlook",
+   "day": "Today",
+   "time": "2:30 AM",
+   "hour": 2.5,
+   "title": "Sump pump failure",
+   "place": "270 Meadow Way"
+  },
+  "lead": {
+   "name": "José",
+   "need": "Sump pump failed, basement filling (call in Spanish)",
+   "booked": "Today, 2:30 AM"
+  },
+  "result": "Booked for 2:30 AM",
+  "tags": [
+   "Plumbing",
+   "Spanish"
+  ],
+  "src": "sump_pump"
  }
 ]
