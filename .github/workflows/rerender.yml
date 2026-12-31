@@ -1,0 +1,72 @@
+name: Re-render released videos
+# Rebuilds videos that are rendered but not yet posted, with the current template, titles and captions
+# (owner 12/30/2026: titles open on the emergency, brand at the end, closing question). Replaces the
+# release's mp4, cover.jpg and meta.json in place; the posting service picks them up as usual.
+# Only re-render tags that have NOT been posted -- a posted video is never re-posted.
+on:
+  workflow_dispatch:
+    inputs:
+      tags:
+        description: 'Release tags to re-render, separated by spaces'
+        required: true
+permissions:
+  contents: write
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      tags: ${{ steps.m.outputs.tags }}
+    steps:
+      - id: m
+        run: |
+          echo "tags=$(python3 -c "import json,sys; print(json.dumps(sys.argv[1].split()))" "${{ github.event.inputs.tags }}")" >> "$GITHUB_OUTPUT"
+  render:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        tag: ${{ fromJSON(needs.list.outputs.tags) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ matrix.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Release exists?
+        run: gh release view "$TAG" --json tagName -q .tagName
+      - name: Build next.json and meta.json for this video
+        run: python pick.py --id "$TAG"
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Cache voice model
+        uses: actions/cache@v4
+        with:
+          path: |
+            kokoro-v1.0.onnx
+            voices-v1.0.bin
+          key: kokoro-v1.0
+      - name: Install
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q kokoro-onnx soundfile
+          npm install --no-audit --no-fund && npx playwright install --with-deps chromium
+          [ -f kokoro-v1.0.onnx ] || curl -sL -o kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+          [ -f voices-v1.0.bin ]  || curl -sL -o voices-v1.0.bin  https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+          mkdir -p fonts && cd fonts
+          npm pack @fontsource-variable/sora@5.3.1 @fontsource-variable/inter@5.3.1 --silent
+          tar xzf fontsource-variable-sora-5.3.1.tgz package/files/sora-latin-wght-normal.woff2 && mv package/files/sora-latin-wght-normal.woff2 sora.woff2 && rm -rf package
+          tar xzf fontsource-variable-inter-5.3.1.tgz package/files/inter-latin-wght-normal.woff2 && mv package/files/inter-latin-wght-normal.woff2 inter.woff2 && rm -rf package
+      - name: Render
+        run: |
+          python tts.py next.json out
+          node render.js next.json out
+      - name: Replace the release's files
+        run: |
+          cp out/$TAG.mp4 "$TAG.mp4"
+          cp out/cover.jpg cover.jpg
+          gh release upload "$TAG" "$TAG.mp4" cover.jpg meta.json --clobber
+          gh release edit "$TAG" --notes "Re-rendered $(date -u +%FT%TZ) with the 12/30/2026 template"

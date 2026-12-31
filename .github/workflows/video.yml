@@ -79,4 +79,6 @@ jobs:
           ID=${{ steps.pick.outputs.id }}
           cp out/$ID.mp4 "$ID.mp4"
           cp out/cover.jpg cover.jpg
-          gh release create "$ID" "$ID.mp4" cover.jpg meta.json --title "$ID" --notes "Rendered $(date -u +%FT%TZ)"
+          # "priority" in the title (remakes of the best performers): the posting service posts these first.
+          TITLE="$ID"; if python -c "import json,sys; sys.exit(0 if json.load(open('meta.json')).get('priority') else 1)"; then TITLE="$ID · priority"; fi
+          gh release create "$ID" "$ID.mp4" cover.jpg meta.json --title "$TITLE" --notes "Rendered $(date -u +%FT%TZ)"
