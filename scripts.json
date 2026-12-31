@@ -1007,7 +1007,7 @@
    "day": "Tomorrow",
    "time": "7:00 AM",
    "hour": 7,
-   "title": "Main line backup · urgent",
+   "title": "Main line backup",
    "place": "318 Birch Rd"
   },
   "lead": {
@@ -1180,7 +1180,7 @@
    "day": "Today",
    "time": "9:00 AM",
    "hour": 9,
-   "title": "Door won't open · Sarah",
+   "title": "Door stuck · Sarah",
    "place": "203 Maple Ave"
   },
   "lead": {
@@ -1293,7 +1293,7 @@
    "day": "Today",
    "time": "5:00 PM",
    "hour": 17,
-   "title": "AC not cooling · Priya",
+   "title": "AC out · Priya",
    "place": "640 Ridge Rd"
   },
   "lead": {
@@ -1349,7 +1349,7 @@
    "day": "Thursday",
    "time": "10:00 AM",
    "hour": 10,
-   "title": "Roof estimate · Linda",
+   "title": "Roof quote · Linda",
    "place": "27 Aspen Way"
   },
   "lead": {
@@ -2840,5 +2840,353 @@
    "Spanish"
   ],
   "src": "sump_pump"
+ },
+ {
+  "id": "627_lockout_dog_inside",
+  "format": "save",
+  "trade": "Locksmith",
+  "clock": "7:12 AM",
+  "when": "Before opening",
+  "business": "Lockwell Locksmiths",
+  "caller_name": "Diana",
+  "caller_gender": "female",
+  "lang": "en",
+  "hook": [
+   "Door clicked shut.",
+   "Dog's inside, barking."
+  ],
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Lockwell Locksmiths. How can I help?"
+   },
+   {
+    "who": "caller",
+    "text": "Hi, I'm Diana. I locked myself out and my dog's inside."
+   },
+   {
+    "who": "ai",
+    "text": "We'll get you back in, Diana. What's the address?"
+   },
+   {
+    "who": "caller",
+    "text": "88 Birch Court.",
+    "say": "eighty eight Birch Court."
+   },
+   {
+    "who": "ai",
+    "text": "A tech is booked for 7:45 this morning. They have your number.",
+    "say": "A tech is booked for seven forty five this morning. They have your number."
+   }
+  ],
+  "booking": {
+   "cal": "Google",
+   "day": "Today",
+   "time": "7:45 AM",
+   "hour": 7.75,
+   "title": "Lockout · Diana",
+   "place": "88 Birch Ct"
+  },
+  "lead": {
+   "name": "Diana",
+   "need": "Locked out, dog inside",
+   "booked": "Today, 7:45 AM"
+  },
+  "result": "Tech booked for 7:45 AM",
+  "tags": [
+   "Locksmith"
+  ],
+  "priority": 1
+ },
+ {
+  "id": "628_lockout_keys_in_car",
+  "format": "save",
+  "trade": "Locksmith",
+  "clock": "11:52 PM",
+  "when": "Middle of the night",
+  "business": "Nightowl Lock & Key",
+  "caller_name": "Matt",
+  "caller_gender": "male",
+  "lang": "en",
+  "hook": [
+   "Keys locked in the car.",
+   "Midnight. Empty lot."
+  ],
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Nightowl Lock and Key. How can I help?"
+   },
+   {
+    "who": "caller",
+    "text": "Hey, it's Matt. My keys are locked in my car."
+   },
+   {
+    "who": "ai",
+    "text": "Okay, Matt. Where's the car parked?"
+   },
+   {
+    "who": "caller",
+    "text": "The lot at 500 Harbor Way.",
+    "say": "The lot at five hundred Harbor Way."
+   },
+   {
+    "who": "ai",
+    "text": "A tech is booked for 12:30. They'll text when they're close.",
+    "say": "A tech is booked for twelve thirty. They'll text when they're close."
+   }
+  ],
+  "booking": {
+   "cal": "Outlook",
+   "day": "Tonight",
+   "time": "12:30 AM",
+   "hour": 24.5,
+   "title": "Car lockout · Matt",
+   "place": "500 Harbor Way"
+  },
+  "lead": {
+   "name": "Matt",
+   "need": "Keys locked in car",
+   "booked": "Tonight, 12:30 AM"
+  },
+  "result": "Tech booked for 12:30 AM",
+  "tags": [
+   "Locksmith"
+  ],
+  "priority": 1
+ },
+ {
+  "id": "629_lockout_es",
+  "format": "spanish",
+  "trade": "Locksmith",
+  "clock": "6:20 AM",
+  "when": "Before opening",
+  "business": "Brightkey Locksmith",
+  "caller_name": "Jorge",
+  "caller_gender": "male",
+  "lang": "es",
+  "hook": [
+   "Locked out before work.",
+   "Caller speaks Spanish."
+  ],
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Thanks for calling Brightkey Locksmith. How can I help?",
+    "say": "Gracias por llamar a Brightkey Locksmith. ¿En qué le puedo ayudar?"
+   },
+   {
+    "who": "caller",
+    "text": "I'm Jorge. My keys are inside the house.",
+    "say": "Soy Jorge. Las llaves quedaron adentro de la casa."
+   },
+   {
+    "who": "ai",
+    "text": "I'll help, Jorge. What's your address?",
+    "say": "Le ayudo, Jorge. ¿Cuál es su dirección?"
+   },
+   {
+    "who": "caller",
+    "text": "215 Oak Street.",
+    "say": "Doscientos quince, Oak Street."
+   },
+   {
+    "who": "ai",
+    "text": "A technician is booked for 7 this morning.",
+    "say": "Un técnico quedó agendado para las siete de la mañana."
+   }
+  ],
+  "booking": {
+   "cal": "Google",
+   "day": "Today",
+   "time": "7:00 AM",
+   "hour": 7,
+   "title": "Lockout · Jorge",
+   "place": "215 Oak St"
+  },
+  "lead": {
+   "name": "Jorge",
+   "need": "Locked out (call in Spanish)",
+   "booked": "Today, 7:00 AM"
+  },
+  "result": "Tech booked for 7:00 AM",
+  "tags": [
+   "Locksmith",
+   "Spanish"
+  ],
+  "priority": 1
+ },
+ {
+  "id": "630_ac_out_heatwave",
+  "format": "save",
+  "trade": "HVAC",
+  "clock": "1:05 PM",
+  "when": "Lunch rush",
+  "business": "Coolstream Heating & Air",
+  "caller_name": "Lauren",
+  "caller_gender": "female",
+  "lang": "en",
+  "hook": [
+   "Heat wave. AC died.",
+   "Kids home all day."
+  ],
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Coolstream Heating and Air. How can I help?"
+   },
+   {
+    "who": "caller",
+    "text": "Hi, it's Lauren. Our AC died and the kids are home."
+   },
+   {
+    "who": "ai",
+    "text": "Let's get it cooling, Lauren. What's the address?"
+   },
+   {
+    "who": "caller",
+    "text": "1730 Sunset Drive.",
+    "say": "seventeen thirty Sunset Drive."
+   },
+   {
+    "who": "ai",
+    "text": "You're booked for 3 today. The tech has your details.",
+    "say": "You're booked for three today. The tech has your details."
+   }
+  ],
+  "booking": {
+   "cal": "Google",
+   "day": "Today",
+   "time": "3:00 PM",
+   "hour": 15,
+   "title": "AC out · Lauren",
+   "place": "1730 Sunset Dr"
+  },
+  "lead": {
+   "name": "Lauren",
+   "need": "AC out in a heat wave",
+   "booked": "Today, 3:00 PM"
+  },
+  "result": "Booked for 3:00 PM",
+  "tags": [
+   "HVAC"
+  ],
+  "priority": 1
+ },
+ {
+  "id": "631_ac_out_moms_house",
+  "format": "save",
+  "trade": "HVAC",
+  "clock": "6:48 PM",
+  "when": "Dinner time",
+  "business": "Bluepeak Air",
+  "caller_name": "Nick",
+  "caller_gender": "male",
+  "lang": "en",
+  "hook": [
+   "Mom's AC is out.",
+   "She's 82. It's 90 inside."
+  ],
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Bluepeak Air. How can I help?"
+   },
+   {
+    "who": "caller",
+    "text": "Hi, I'm Nick. My mom's AC quit and it's 90 in her house.",
+    "say": "Hi, I'm Nick. My mom's AC quit and it's ninety in her house."
+   },
+   {
+    "who": "ai",
+    "text": "We'll get someone there, Nick. What's her address?"
+   },
+   {
+    "who": "caller",
+    "text": "42 Elm Terrace.",
+    "say": "forty two Elm Terrace."
+   },
+   {
+    "who": "ai",
+    "text": "A tech is booked for 8 tonight. They'll call her first.",
+    "say": "A tech is booked for eight tonight. They'll call her first."
+   }
+  ],
+  "booking": {
+   "cal": "Outlook",
+   "day": "Tonight",
+   "time": "8:00 PM",
+   "hour": 20,
+   "title": "AC out · Nick's mom",
+   "place": "42 Elm Ter"
+  },
+  "lead": {
+   "name": "Nick",
+   "need": "Mom's AC out, 90° inside",
+   "booked": "Tonight, 8:00 PM"
+  },
+  "result": "Tech booked for 8:00 PM",
+  "tags": [
+   "HVAC"
+  ],
+  "priority": 1
+ },
+ {
+  "id": "632_ac_same_call",
+  "format": "compare",
+  "trade": "HVAC",
+  "clock": "4:15 PM",
+  "when": "On a job",
+  "business": "Arcadia Comfort Air",
+  "caller_name": "Hannah",
+  "caller_gender": "female",
+  "lang": "en",
+  "hook": [
+   "AC quit. 4:15 PM.",
+   "Two different endings."
+  ],
+  "lines": [
+   {
+    "who": "ai",
+    "text": "Arcadia Comfort Air. How can I help?"
+   },
+   {
+    "who": "caller",
+    "text": "Hi, this is Hannah. Our AC stopped and it's 94 inside.",
+    "say": "Hi, this is Hannah. Our AC stopped and it's ninety four inside."
+   },
+   {
+    "who": "ai",
+    "text": "Let's get it fixed, Hannah. What's the address?"
+   },
+   {
+    "who": "caller",
+    "text": "905 Maple Avenue.",
+    "say": "nine oh five Maple Avenue."
+   },
+   {
+    "who": "ai",
+    "text": "You're booked for 6 today. The tech has your details.",
+    "say": "You're booked for six today. The tech has your details."
+   }
+  ],
+  "booking": {
+   "cal": "Google",
+   "day": "Today",
+   "time": "6:00 PM",
+   "hour": 18,
+   "title": "AC out · Hannah",
+   "place": "905 Maple Ave"
+  },
+  "lead": {
+   "name": "Hannah",
+   "need": "AC out, 94° inside",
+   "booked": "Today, 6:00 PM"
+  },
+  "result": "Booked for 6:00 PM",
+  "tags": [
+   "HVAC"
+  ],
+  "priority": 1
  }
 ]
